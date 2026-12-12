@@ -62,6 +62,41 @@ function SpeakingPage() {
     setShowSample(false);
   }, [part, safeFilteredIndex, query]);
 
+  useEffect(() => {
+    try {
+      setHistory(JSON.parse(localStorage.getItem("speaking-feedback-history") || "[]"));
+    } catch {
+      setHistory([]);
+    }
+  }, []);
+
+  async function analyzeAnswer() {
+    if (!audioBlob || !current) return;
+    setAnalyzing(true);
+    setAnalysisError("");
+    setFeedback(null);
+    try {
+      const form = new FormData();
+      form.append("audio", audioBlob, "speaking-answer.webm");
+      form.append("prompt", spokenPrompt(current.item));
+      form.append("part", bank.label);
+      const response = await fetch("/api/speaking-feedback", { method: "POST", body: form });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Не удалось проанализировать ответ.");
+      setFeedback(data);
+      const entry = { ...data, prompt: current.item.prompt, part: bank.label, date: new Date().toISOString() };
+      setHistory((prev) => {
+        const next = [entry, ...prev].slice(0, 20);
+        localStorage.setItem("speaking-feedback-history", JSON.stringify(next));
+        return next;
+      });
+    } catch (error) {
+      setAnalysisError(error instanceof Error ? error.message : "Ошибка анализа.");
+    } finally {
+      setAnalyzing(false);
+    }
+  }
+
   function changePart(next: number) {
     setPart(next);
     setIndex(0);
