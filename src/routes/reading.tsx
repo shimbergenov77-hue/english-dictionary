@@ -5,6 +5,8 @@ import { READING_MOCKS, type ReadingMock, type ReadingQuestion } from "@/data/re
 
 export const Route = createFileRoute("/reading")({ component: ReadingPage });
 
+const PART_TIME: Record<number, string> = { 1: "8 min", 2: "10 min", 3: "12 min", 4: "15 min", 5: "15 min" };
+
 function normalize(value: string) {
   return value.trim().toLowerCase().replace(/[’‘]/g, "'").replace(/[.!?]+$/g, "").replace(/\s+/g, " ");
 }
@@ -156,7 +158,7 @@ function ReadingPage() {
                     <p className="text-xs font-bold uppercase tracking-[0.16em] text-indigo-600">Part {part.number}</p>
                     <h2 className="mt-1 font-display text-2xl text-slate-900">{part.title}</h2>
                   </div>
-                  <span className="rounded-lg bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">{part.questions.length} questions</span>
+                  <div className="flex flex-wrap gap-2"><span className="rounded-lg bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">{part.questions.length} questions</span><span className="rounded-lg bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">Suggested: {PART_TIME[part.number]}</span></div>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{part.instructions}</p>
 
