@@ -44,7 +44,7 @@ function ReadingPage() {
       <h1 className="mt-1 font-display text-4xl">Reading practice</h1>
       <p className="mt-2 max-w-2xl text-muted">
         Формат национального Multilevel: 5 частей, 35 вопросов и 60 минут на весь раздел.
-        Здесь больше нет придуманных IELTS-текстов или самостоятельно составленных ключей.
+        Авторские тренировочные тексты и самостоятельно составленные ключи удалены.
       </p>
 
       <div className="mt-5 flex flex-wrap gap-3">
