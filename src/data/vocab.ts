@@ -519,6 +519,15 @@ export const VOCAB: Vocab[] = [
   { word: "vindicate", phonetic: "/ˈvɪndɪkeɪt/", translation: "оправдывать", example: "The results vindicated her theory.", level: "C2" },
   { word: "virulent", phonetic: "/ˈvɪrjələnt/", translation: "ядовитый, злобный", example: "He launched a virulent attack.", level: "C2" },
   { word: "zealous", phonetic: "/ˈzeləs/", translation: "ревностный", example: "He is a zealous supporter.", level: "C2" },
+  { word: "attain", phonetic: "/əˈteɪn/", translation: "достигать", example: "She worked hard to attain her goals.", level: "C1" },
+  { word: "contemplate", phonetic: "/ˈkɒntəmpleɪt/", translation: "обдумывать, размышлять", example: "He is contemplating a career in engineering.", level: "C1" },
+  { word: "differentiate", phonetic: "/ˌdɪfəˈrenʃieɪt/", translation: "различать, отличать", example: "It is important to differentiate facts from opinions.", level: "B2" },
+  { word: "discrepancy", phonetic: "/dɪˈskrepənsi/", translation: "расхождение, несоответствие", example: "We noticed a discrepancy between the two reports.", level: "C1" },
+  { word: "mitigate", phonetic: "/ˈmɪtɪɡeɪt/", translation: "смягчать, уменьшать", example: "Planting trees can help mitigate the effects of heat.", level: "C1" },
+  { word: "overlook", phonetic: "/ˌəʊvəˈlʊk/", translation: "не замечать, упускать из виду", example: "We should not overlook the importance of practice.", level: "B2" },
+  { word: "retain", phonetic: "/rɪˈteɪn/", translation: "сохранять, удерживать", example: "Regular revision helps you retain new vocabulary.", level: "B2" },
+  { word: "undergo", phonetic: "/ˌʌndəˈɡəʊ/", translation: "проходить, подвергаться", example: "The city will undergo major changes.", level: "B2" },
+  { word: "undoubtedly", phonetic: "/ʌnˈdaʊtɪdli/", translation: "несомненно", example: "Practice is undoubtedly essential for progress.", level: "B2" },
 ];
 
 export const LEVELS = ["all", "A2", "B1", "B2", "C1", "C2"] as const;
