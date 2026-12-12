@@ -1,7 +1,7 @@
 import { Mic, Square, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-export function Recorder({ resetKey, maxSeconds = 180 }: { resetKey: string; maxSeconds?: number }) {
+export function Recorder({ resetKey, maxSeconds = 180, onComplete }: { resetKey: string; maxSeconds?: number; onComplete?: (blob: Blob) => void }) {
   const [phase, setPhase] = useState<"idle" | "rec" | "done">("idle");
   const [seconds, setSeconds] = useState(0);
   const [url, setUrl] = useState<string | null>(null);
@@ -60,6 +60,7 @@ export function Recorder({ resetKey, maxSeconds = 180 }: { resetKey: string; max
       rec.onstop = () => {
         stream.getTracks().forEach((t) => t.stop());
         const blob = new Blob(chunks.current, { type: rec.mimeType || "audio/webm" });
+        onComplete?.(blob);
         if (urlRef.current) URL.revokeObjectURL(urlRef.current);
         const next = URL.createObjectURL(blob);
         urlRef.current = next;
