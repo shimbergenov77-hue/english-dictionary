@@ -40,6 +40,11 @@ function SpeakingPage() {
   const [index, setIndex] = useState(0);
   const [showSample, setShowSample] = useState(false);
   const [query, setQuery] = useState("");
+  const [audioBlob, setAudioBlob] = useState<Blob | null>(null);
+  const [feedback, setFeedback] = useState<any>(null);
+  const [analyzing, setAnalyzing] = useState(false);
+  const [analysisError, setAnalysisError] = useState("");
+  const [history, setHistory] = useState<any[]>([]);
   const bank = BANKS[part];
 
   const filtered = useMemo(() => {
@@ -74,8 +79,8 @@ function SpeakingPage() {
 
   return (
     <AppShell>
-      <p className="text-sm font-semibold uppercase tracking-wide text-teal">IELTS Speaking</p>
-      <h1 className="mt-1 font-display text-4xl">Запиши ответ и сравни с C1</h1>
+      <p className="text-sm font-semibold uppercase tracking-wide text-teal">CEFR / Multilevel Speaking</p>
+      <h1 className="mt-1 font-display text-4xl">AI Speaking Examiner</h1>
       <p className="mt-2 max-w-2xl text-muted">{bank.hint}</p>
 
       <div className="mt-5 flex flex-wrap gap-2">
@@ -160,7 +165,7 @@ function SpeakingPage() {
             </section>
           )}
 
-          <Recorder resetKey={current.item.id} maxSeconds={bank.max} />
+          <Recorder resetKey={current.item.id} maxSeconds={bank.max} onComplete={(blob) => { setAudioBlob(blob); setFeedback(null); setAnalysisError(""); }} />\n          <section className="rounded-2xl border border-indigo-200 bg-indigo-50/60 p-5">\n            <div className="flex flex-wrap items-center justify-between gap-2">\n              <div><h3 className="font-semibold text-indigo-900">AI Speaking Feedback</h3><p className="mt-1 text-sm text-slate-600">Запиши ответ, затем отправь его на анализ.</p></div>\n              <button type="button" disabled={!audioBlob || analyzing} onClick={analyzeAnswer} className="min-h-11 rounded-full bg-indigo-600 px-5 font-semibold text-white disabled:opacity-50">{analyzing ? "Анализирую…" : "Получить AI feedback"}</button>\n            </div>\n            {analysisError && <p className="mt-3 text-sm font-semibold text-red-700">{analysisError}</p>}\n            {feedback && <div className="mt-4 space-y-4">\n              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{[["CEFR", feedback.cefr],["Fluency", feedback.scores?.fluency],["Vocabulary", feedback.scores?.vocabulary],["Grammar", feedback.scores?.grammar]].map(([label,value]) => <div key={String(label)} className="rounded-xl bg-white p-3"><p className="text-xs text-slate-500">{label}</p><p className="text-xl font-bold text-indigo-800">{String(value ?? "—")}</p></div>)}</div>\n              <div className="rounded-xl bg-white p-4"><h4 className="font-semibold">Транскрипция</h4><p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed">{feedback.transcript}</p></div>\n              <div className="rounded-xl bg-white p-4"><h4 className="font-semibold">Общая оценка</h4><p className="mt-2 text-sm">{feedback.overall}</p></div>\n              <div className="rounded-xl bg-white p-4"><h4 className="font-semibold">Ошибки и исправления</h4>{(feedback.mistakes || []).map((m:any,i:number) => <p key={i} className="mt-2 text-sm"><span className="font-semibold text-red-700">{m.original}</span> → <span className="font-semibold text-emerald-700">{m.correction}</span><br/><span className="text-slate-600">{m.explanation}</span></p>)}</div>\n              <div className="rounded-xl bg-white p-4"><h4 className="font-semibold">Улучшенный ответ</h4><p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed">{feedback.improved_answer}</p></div>\n              <div className="rounded-xl bg-white p-4"><h4 className="font-semibold">Что улучшить дальше</h4><ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{(feedback.recommendations || []).map((x:string,i:number)=><li key={i}>{x}</li>)}</ul></div>\n              <p className="text-xs text-slate-500">Pronunciation: автоматическая транскрипция не позволяет надёжно оценить произношение и интонацию. Эта оценка не включена в балл.</p>\n            </div>}\n          </section>\n          {history.length > 0 && <section className="rounded-2xl border border-line bg-surface p-4"><h3 className="font-semibold">История попыток</h3><div className="mt-2 space-y-2">{history.slice(0,5).map((entry:any,i:number)=><div key={`${entry.date}-${i}`} className="flex items-center justify-between gap-3 rounded-xl bg-bg p-3 text-sm"><span className="min-w-0 truncate">{entry.part} · {entry.prompt}</span><span className="shrink-0 font-bold text-indigo-700">{entry.cefr}</span></div>)}</div></section>}
 
           <div className="flex flex-wrap gap-2">
             <button
