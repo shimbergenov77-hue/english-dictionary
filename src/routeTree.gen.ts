@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CardsRouteImport } from './routes/cards'
 import { Route as ReadingRouteImport } from './routes/reading'
 import { Route as SpeakingRouteImport } from './routes/speaking'
+import { Route as MelsLoxRouteImport } from './routes/mels-lox'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,12 +35,18 @@ const SpeakingRoute = SpeakingRouteImport.update({
   path: '/speaking',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MelsLoxRoute = MelsLoxRouteImport.update({
+  id: '/mels-lox',
+  path: '/mels-lox',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cards': typeof CardsRoute
   '/reading': typeof ReadingRoute
   '/speaking': typeof SpeakingRoute
+  '/mels-lox': typeof MelsLoxRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -56,10 +63,10 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cards' | '/reading' | '/speaking'
+  fullPaths: '/' | '/cards' | '/reading' | '/speaking' | '/mels-lox'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cards' | '/reading' | '/speaking'
-  id: '__root__' | '/' | '/cards' | '/reading' | '/speaking'
+  to: '/' | '/cards' | '/reading' | '/speaking' | '/mels-lox'
+  id: '__root__' | '/' | '/cards' | '/reading' | '/speaking' | '/mels-lox'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +74,7 @@ export interface RootRouteChildren {
   CardsRoute: typeof CardsRoute
   ReadingRoute: typeof ReadingRoute
   SpeakingRoute: typeof SpeakingRoute
+  MelsLoxRoute: typeof MelsLoxRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +107,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SpeakingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mels-lox': {
+      id: '/mels-lox'
+      path: '/mels-lox'
+      fullPath: '/mels-lox'
+      preLoaderRoute: typeof MelsLoxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +122,7 @@ const rootRouteChildren: RootRouteChildren = {
   CardsRoute: CardsRoute,
   ReadingRoute: ReadingRoute,
   SpeakingRoute: SpeakingRoute,
+  MelsLoxRoute: MelsLoxRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
