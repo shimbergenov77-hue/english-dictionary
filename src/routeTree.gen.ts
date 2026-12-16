@@ -84,7 +84,7 @@ export interface FileRouteTypes {
   fullPaths: '/' | '/cards' | '/reading' | '/speaking' | '/mels-lox' | '/translator' | '/snake'
   fileRoutesByTo: FileRoutesByTo
   to: '/' | '/cards' | '/reading' | '/speaking' | '/mels-lox' | '/translator' | '/snake'
-  id: '__root__' | '/' | '/cards' | '/reading' | '/speaking' | '/mels-lox' | '/translator'
+  id: '__root__' | '/' | '/cards' | '/reading' | '/speaking' | '/mels-lox' | '/translator' | '/snake'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -94,6 +94,7 @@ export interface RootRouteChildren {
   SpeakingRoute: typeof SpeakingRoute
   MelsLoxRoute: typeof MelsLoxRoute
   TranslatorRoute: typeof TranslatorRoute
+  SnakeRoute: typeof SnakeRoute
 }
 
 declare module '@tanstack/react-router' {
