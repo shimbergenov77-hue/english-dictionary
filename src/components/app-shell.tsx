@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { BookOpen, Languages, Layers, Mic, Newspaper, Smile } from "lucide-react";
+import { BookOpen, Languages, Layers, Mic, Newspaper, Smile, Gamepad2 } from "lucide-react";
 import type { ReactNode } from "react";
 
 const NAV = [
@@ -9,6 +9,7 @@ const NAV = [
   { to: "/reading", label: "Reading", icon: Newspaper },
   { to: "/speaking", label: "Speaking", icon: Mic },
   { to: "/mels-lox", label: "Mels lox", icon: Smile },
+  { to: "/snake", label: "Snake", icon: Gamepad2 },
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
