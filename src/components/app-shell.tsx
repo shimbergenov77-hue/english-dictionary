@@ -1,10 +1,11 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { BookOpen, Layers, Mic, Newspaper, Smile } from "lucide-react";
+import { BookOpen, Languages, Layers, Mic, Newspaper, Smile } from "lucide-react";
 import type { ReactNode } from "react";
 
 const NAV = [
   { to: "/", label: "Словарь", icon: BookOpen },
   { to: "/cards", label: "Карточки", icon: Layers },
+  { to: "/translator", label: "Переводчик", icon: Languages },
   { to: "/reading", label: "Reading", icon: Newspaper },
   { to: "/speaking", label: "Speaking", icon: Mic },
   { to: "/mels-lox", label: "Mels lox", icon: Smile },
