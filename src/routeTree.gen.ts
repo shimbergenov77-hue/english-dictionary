@@ -57,12 +57,14 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/translator': typeof TranslatorRoute
   '/cards': typeof CardsRoute
   '/reading': typeof ReadingRoute
   '/speaking': typeof SpeakingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/translator': typeof TranslatorRoute
   '/': typeof IndexRoute
   '/cards': typeof CardsRoute
   '/reading': typeof ReadingRoute
