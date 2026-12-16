@@ -15,6 +15,7 @@ import { Route as ReadingRouteImport } from './routes/reading'
 import { Route as SpeakingRouteImport } from './routes/speaking'
 import { Route as MelsLoxRouteImport } from './routes/mels-lox'
 import { Route as TranslatorRouteImport } from './routes/translator'
+import { Route as SnakeRouteImport } from './routes/snake'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -36,6 +37,11 @@ const SpeakingRoute = SpeakingRouteImport.update({
   path: '/speaking',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SnakeRoute = SnakeRouteImport.update({
+  id: '/snake',
+  path: '/snake',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TranslatorRoute = TranslatorRouteImport.update({
   id: '/translator',
   path: '/translator',
@@ -54,6 +60,7 @@ export interface FileRoutesByFullPath {
   '/speaking': typeof SpeakingRoute
   '/mels-lox': typeof MelsLoxRoute
   '/translator': typeof TranslatorRoute
+  '/snake': typeof SnakeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/cards': typeof CardsRoute
   '/reading': typeof ReadingRoute
   '/speaking': typeof SpeakingRoute
+  '/snake': typeof SnakeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -69,12 +77,13 @@ export interface FileRoutesById {
   '/cards': typeof CardsRoute
   '/reading': typeof ReadingRoute
   '/speaking': typeof SpeakingRoute
+  '/snake': typeof SnakeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cards' | '/reading' | '/speaking' | '/mels-lox' | '/translator'
+  fullPaths: '/' | '/cards' | '/reading' | '/speaking' | '/mels-lox' | '/translator' | '/snake'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cards' | '/reading' | '/speaking' | '/mels-lox' | '/translator'
+  to: '/' | '/cards' | '/reading' | '/speaking' | '/mels-lox' | '/translator' | '/snake'
   id: '__root__' | '/' | '/cards' | '/reading' | '/speaking' | '/mels-lox' | '/translator'
   fileRoutesById: FileRoutesById
 }
@@ -117,6 +126,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SpeakingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/snake': {
+      id: '/snake'
+      path: '/snake'
+      fullPath: '/snake'
+      preLoaderRoute: typeof SnakeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/translator': {
       id: '/translator'
       path: '/translator'
@@ -141,6 +157,7 @@ const rootRouteChildren: RootRouteChildren = {
   SpeakingRoute: SpeakingRoute,
   MelsLoxRoute: MelsLoxRoute,
   TranslatorRoute: TranslatorRoute,
+  SnakeRoute: SnakeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
