@@ -253,7 +253,7 @@ function SnakePage() {
                   ["normal", "Normal", "Стандартная скорость"],
                   ["hard", "Hard", "Для быстрой реакции"],
                 ] as [Difficulty, string, string][]).map(([value, label, hint]) => (
-                  <button key={value} onClick={() => { setDifficulty(value); start(); }} className={`flex w-full items-center justify-between rounded-xl border p-3 text-left transition ${difficulty === value ? "border-emerald-300 bg-emerald-50 ring-2 ring-emerald-100" : "border-slate-200 hover:bg-slate-50"}`}>
+                  <button key={value} onClick={() => { setDifficulty(value); directionRef.current = "right"; setGame(initialGame()); }} className={`flex w-full items-center justify-between rounded-xl border p-3 text-left transition ${difficulty === value ? "border-emerald-300 bg-emerald-50 ring-2 ring-emerald-100" : "border-slate-200 hover:bg-slate-50"}`}>
                     <span><span className="block text-sm font-bold text-slate-800">{label}</span><span className="text-xs text-slate-500">{hint}</span></span>
                     {difficulty === value ? <Zap size={17} className="text-emerald-600" /> : null}
                   </button>
